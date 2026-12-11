@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="Portofolio Ahmad Raehan Pratama, siswa Teknik Mekanik Industri.">
+  <title>Ahmad Raehan Pratama | Portfolio</title>
+  <style>
+    :root{--bg:#080c18;--panel:#10182b;--panel2:#151f36;--text:#f4f6ff;--muted:#a8b2ca;--purple:#9b7bff;--cyan:#62e5ee;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 80% 5%,#25204d 0,transparent 28%),radial-gradient(circle at 0% 45%,#102c42 0,transparent 25%),var(--bg);color:var(--text);line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1100px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,12,24,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:850;letter-spacing:.08em;font-size:1.05rem}.brand span{color:var(--cyan)}
+    .nav-links{display:flex;gap:26px;color:var(--muted);font-size:.92rem}
+    .nav-links a:hover{color:var(--cyan)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px;border-radius:10px;font-size:1.2rem}
+    .hero{min-height:78vh;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:55px;padding:75px 0}
+    .eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--cyan);border:1px solid rgba(98,229,238,.25);background:rgba(98,229,238,.07);padding:7px 13px;border-radius:30px;font-size:.82rem;margin-bottom:22px}
+    h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.08;letter-spacing:-.045em;margin-bottom:20px}
+    h1 span{background:linear-gradient(100deg,var(--purple),var(--cyan));background-clip:text;-webkit-background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:1.08rem;max-width:610px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:700;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:linear-gradient(110deg,#8064ed,#4bcbd9);color:#08101b;border:0}.btn:hover{transform:translateY(-3px)}
+    .profile-card{background:linear-gradient(145deg,rgba(155,123,255,.18),rgba(98,229,238,.07));border:1px solid var(--line);border-radius:28px;padding:32px;text-align:center;box-shadow:0 25px 80px rgba(0,0,0,.25)}
+    .avatar{width:155px;height:155px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;font-size:3.2rem;font-weight:900;background:linear-gradient(135deg,#9b7bff,#62e5ee);color:#09111d;box-shadow:0 0 55px rgba(155,123,255,.25)}
+    .profile-card h2{font-size:1.25rem}.profile-card p{color:var(--muted);font-size:.9rem}
+    .mini-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}.mini-tags span,.tag{font-size:.78rem;padding:6px 11px;border-radius:30px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#dce4fa}
+    section{padding:75px 0}
+    .section-head{margin-bottom:30px}.kicker{color:var(--cyan);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+    h2.section-title{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;margin-top:8px}
+    .section-desc{color:var(--muted);max-width:650px;margin-top:12px}
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+    .card{background:linear-gradient(145deg,rgba(21,31,54,.92),rgba(13,20,37,.92));border:1px solid var(--line);border-radius:20px;padding:25px}
+    .card p{color:var(--muted)}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .fact{padding:15px;background:rgba(255,255,255,.045);border-radius:13px}.fact small{display:block;color:var(--muted);font-size:.75rem}.fact strong{font-size:.95rem}
+    .timeline{display:grid;gap:15px}
+    .timeline-item{display:grid;grid-template-columns:135px 1fr;gap:20px;align-items:start}
+    .year{color:var(--cyan);font-weight:800;padding-top:17px}
+    .timeline-item .card h3{margin-bottom:5px}.timeline-item .card p{font-size:.92rem}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .skill-grid{display:flex;flex-wrap:wrap;gap:11px}
+    .tag{padding:10px 15px;font-size:.9rem}
+    .contact{background:linear-gradient(120deg,rgba(155,123,255,.13),rgba(98,229,238,.08));border:1px solid var(--line);border-radius:24px;padding:35px}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem;text-align:center}
+    .reveal{opacity:1;transform:translateY(0);transition:.7s}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:35px;padding-top:55px}.profile-card{max-width:420px;width:100%;margin:auto}.about-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px 5%;background:#0b1121;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.menu{display:block}.timeline-item{grid-template-columns:1fr;gap:3px}.year{padding:0 0 0 4px}.facts{grid-template-columns:1fr 1fr}section{padding:58px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="container">
+    <a class="brand" href="#home">REHAN<span>.</span></a>
+    <button class="menu" id="menuBtn" aria-label="Buka navigasi">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Beranda</a><a href="#about">Tentang</a><a href="#education">Pendidikan</a><a href="#experience">Pembelajaran TMI</a><a href="#skills">Keahlian</a><a href="#contact">Kontak</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="container hero" id="home">
+    <div class="reveal">
+      <div class="eyebrow">✦ PERSONAL PORTFOLIO · 2026</div>
+      <h1>Halo, saya<br><span>Ahmad Raehan</span><br>Pratama.</h1>
+      <p class="lead">Siswa Teknik Mekanik Industri yang tertarik mempelajari dunia teknik, mesin, dan keterampilan kerja di lingkungan industri.</p>
+      <div class="actions"><a class="btn primary" href="#about">Kenali Saya</a><a class="btn" href="#contact">Lihat Kontak</a></div>
+    </div>
+    <div class="profile-card reveal">
+      <div class="avatar">AR</div>
+      <h2>Ahmad Raehan Pratama</h2>
+      <p>Pelajar · Teknik Mekanik Industri</p>
+      <div class="mini-tags"><span>TMI</span><span>SMK Galileo</span><span>Indonesia</span></div>
+    </div>
+  </div>
+
+  <section id="about"><div class="container">
+    <div class="section-head"><div class="kicker">01 / Tentang Saya</div><h2 class="section-title">Mengenal lebih dekat</h2><p class="section-desc">Profil singkat, minat, dan latar belakang pendidikan saya.</p></div>
+    <div class="about-grid">
+      <div class="card"><p>Perkenalkan, saya <strong>Ahmad Raehan Pratama</strong>, seorang pelajar jurusan <strong>Teknik Mekanik Industri (TMI)</strong> di SMK Galileo. Saya ingin terus mengembangkan pengetahuan dan keterampilan di bidang mekanik industri, belajar dari praktik, serta membangun sikap disiplin, teliti, dan bertanggung jawab.</p></div>
+      <div class="card facts">
+        <div class="fact"><small>Nama</small><strong>Ahmad Raehan Pratama</strong></div>
+        <div class="fact"><small>Jurusan</small><strong>Teknik Mekanik Industri</strong></div>
+        <div class="fact"><small>Domisili</small><strong>Leuwinutug</strong></div>
+        <div class="fact"><small>Tempat lahir</small><strong>Tasikmalaya</strong></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="education"><div class="container">
+    <div class="section-head"><div class="kicker">02 / Pendidikan</div><h2 class="section-title">Perjalanan pendidikan</h2><p class="section-desc">Riwayat pendidikan yang membentuk proses belajar saya.</p></div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="year">2016 — 2023</div><div class="card"><h3>SDN Sentul 01</h3><p>Pendidikan sekolah dasar.</p></div></div>
+      <div class="timeline-item"><div class="year">2023 — 2026</div><div class="card"><h3>SMPN 1 Babakan Madang</h3><p>Pendidikan sekolah menengah pertama.</p></div></div>
+      <div class="timeline-item"><div class="year">2026 — 2029</div><div class="card"><h3>SMK Galileo</h3><p>Program keahlian Teknik Mekanik Industri (TMI).</p></div></div>
+    </div>
+  </div></section>
+
+  <section id="experience"><div class="container">
+    <div class="section-head"><div class="kicker">03 / Pembelajaran TMI</div><h2 class="section-title">Belajar dari praktik</h2><p class="section-desc">Bidang pembelajaran yang relevan dengan jurusan Teknik Mekanik Industri. Sesuaikan bagian ini dengan praktik yang benar-benar pernah dilakukan.</p></div>
+    <div class="cards">
+      <div class="card"><h3>⚙️ Dasar Mekanik</h3><p>Mengenal komponen mesin, fungsi dasar, dan prinsip kerja mekanik.</p></div>
+      <div class="card"><h3>📏 Pengukuran</h3><p>Mempelajari penggunaan alat ukur dasar dan pentingnya ketelitian.</p></div>
+      <div class="card"><h3>🛠️ Peralatan Bengkel</h3><p>Mengenal fungsi peralatan kerja serta penerapan keselamatan kerja.</p></div>
+    </div>
+  </div></section>
+
+  <section id="skills"><div class="container">
+    <div class="section-head"><div class="kicker">04 / Keahlian</div><h2 class="section-title">Hal yang terus saya kembangkan</h2><p class="section-desc">Contoh keterampilan dan sikap kerja yang dapat diperbarui sesuai kemampuan serta pengalaman nyata.</p></div>
+    <div class="card skill-grid">
+      <span class="tag">Dasar Teknik Mekanik</span><span class="tag">Alat Ukur Dasar</span><span class="tag">Dasar Gambar Teknik</span><span class="tag">Keselamatan Kerja (K3)</span><span class="tag">Perawatan Dasar</span><span class="tag">Disiplin</span><span class="tag">Kerja Sama Tim</span><span class="tag">Tanggung Jawab</span><span class="tag">Mau Belajar</span>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="container">
+    <div class="contact"><div class="kicker">05 / Penutup</div><h2 class="section-title">Terima kasih sudah berkunjung!</h2><p class="section-desc">Portofolio ini merupakan dokumentasi singkat perjalanan belajar saya. Saya terbuka untuk terus belajar, berkembang, dan mendapatkan pengalaman baru.</p></div>
+  </div></section>
+</main>
+<footer><div class="container">© 2026 Ahmad Raehan Pratama · Personal Portfolio</div></footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
